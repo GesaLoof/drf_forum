@@ -1,0 +1,11 @@
+# database
+db.sqlite3
+
+# Django stuff:
+*.log
+*.pot
+*.pyc
+__pycache__/    
+
+# environment variables
+.env
