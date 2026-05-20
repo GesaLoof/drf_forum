@@ -21,6 +21,24 @@ class AnswerListCreateView(generics.ListCreateAPIView):
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
 
+    def get_queryset(self):
+        query_set = Answer.objects.all()
+
+        content_param = self.request.query_params.get('content', None)
+        if content_param is not None:
+            query_set = query_set.filter(content__icontains=content_param)
+        else:
+            print("Content parameter is None")
+        username_param = self.request.query_params.get('author', None)
+        if username_param is not None:
+            query_set = query_set.filter(author__username=username_param)
+        else:
+            print("Author parameter is None")
+
+        return query_set
+    
+    
+
 class AnswerDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Answer.objects.all()
     serializer_class = AnswerSerializer
